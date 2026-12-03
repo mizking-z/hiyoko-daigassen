@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6c94d">
+  <title>ひよこ大合戦</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand-mark">🐤 <span>ひよこ大合戦</span></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="soundToggle" aria-label="サウンド切替">🔊</button>
+        <button class="icon-btn" id="homeBtn" aria-label="メニューへ">⌂</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="titleScreen" class="screen title-screen active">
+        <div class="title-art">
+          <div class="sun"></div>
+          <div class="cloud cloud-a">☁️</div><div class="cloud cloud-b">☁️</div>
+          <div class="title-chicks">🐤 🐥 🐣</div>
+          <div class="title-enemies">🐶 🐱 🐻</div>
+          <div class="title-ground"></div>
+        </div>
+        <div class="title-copy">
+          <p class="eyebrow">THE GREAT CHICKEN BATTLE</p>
+          <h1>ひよこ<span>大合戦</span></h1>
+          <p>ちいさな仲間と、でっかい大冒険！</p>
+          <button class="primary-btn jumbo" id="startBtn">ゲームスタート <span>▶</span></button>
+        </div>
+        <p class="footer-note">完全無料・広告なし ｜ オートセーブ対応</p>
+      </section>
+
+      <section id="menuScreen" class="screen">
+        <div class="page-heading">
+          <div><p class="eyebrow">MAIN MENU</p><h2>作戦本部</h2></div>
+          <div class="mini-profile"><span>⭐</span><b id="menuPoints">0</b><small>ポイント</small></div>
+        </div>
+        <div class="menu-grid">
+          <button class="menu-card battle-card" data-screen="stageScreen"><span class="menu-emoji">⚔️</span><b>大合戦</b><small>ステージを選んで出撃！</small><span class="card-arrow">›</span></button>
+          <button class="menu-card" data-screen="rosterScreen"><span class="menu-emoji">🐤</span><b>キャラクター選択</b><small>19種類から8体を編成</small><span class="card-arrow">›</span></button>
+          <button class="menu-card" data-screen="scoreScreen"><span class="menu-emoji">🏆</span><b>スコア・戦績</b><small>記録とハイスコアを確認</small><span class="card-arrow">›</span></button>
+          <button class="menu-card danger-card" id="resetOpen"><span class="menu-emoji">🗑️</span><b>データリセット</b><small>セーブデータを初期化</small><span class="card-arrow">›</span></button>
+        </div>
+        <div class="menu-bottom">
+          <div class="tip-box"><span>💡 今日の作戦</span><p>前線を守る仲間と、遠距離攻撃が得意な仲間をバランスよく編成しましょう！</p></div>
+          <div class="progress-box"><div class="progress-label"><b>ステージ進行度</b><span id="stageProgressText">1 / 10</span></div><div class="progress-track"><i id="stageProgressBar"></i></div></div>
+        </div>
+      </section>
+
+      <section id="stageScreen" class="screen">
+        <div class="page-heading"><div><p class="eyebrow">BATTLE MAP</p><h2>ステージ選択</h2></div><button class="secondary-btn" data-screen="menuScreen">戻る</button></div>
+        <div id="stageGrid" class="stage-grid"></div>
+      </section>
+
+      <section id="rosterScreen" class="screen">
+        <div class="page-heading"><div><p class="eyebrow">CHICKEN SQUAD</p><h2>キャラクター編成</h2><p class="subheading">出撃メンバーを最大8体選択してください。</p></div><button class="secondary-btn" data-screen="menuScreen">戻る</button></div>
+        <div class="roster-summary"><b>出撃メンバー</b><span><strong id="selectedCount">0</strong> / 8</span></div>
+        <div id="selectedStrip" class="selected-strip"></div>
+        <div id="rosterGrid" class="roster-grid"></div>
+        <div class="sticky-actions"><button class="primary-btn" id="saveRosterBtn">この編成で決定</button></div>
+      </section>
+
+      <section id="scoreScreen" class="screen">
+        <div class="page-heading"><div><p class="eyebrow">RECORDS</p><h2>スコア・戦績</h2></div><button class="secondary-btn" data-screen="menuScreen">戻る</button></div>
+        <div class="stats-grid">
+          <div class="stat-card"><small>ハイスコア</small><b id="highScore">0</b></div>
+          <div class="stat-card"><small>総スコア</small><b id="totalScore">0</b></div>
+          <div class="stat-card"><small>勝利</small><b id="wins">0</b></div>
+          <div class="stat-card"><small>敗北</small><b id="losses">0</b></div>
+          <div class="stat-card"><small>撃破数</small><b id="kills">0</b></div>
+          <div class="stat-card"><small>クリアステージ</small><b id="cleared">0 / 10</b></div>
+        </div>
+        <div class="panel"><div class="panel-title"><h3>最近の戦績</h3><span class="muted">最新10件</span></div><div id="historyList" class="history-list"></div></div>
+      </section>
+
+      <section id="battleScreen" class="screen battle-screen">
+        <div class="battle-header">
+          <button class="icon-btn" id="battleBack" aria-label="戦闘を終了">✕</button>
+          <div class="battle-stage"><small id="battleStageName">STAGE 1</small><b id="battleStageTitle">ひよこの草原</b></div>
+          <div class="battle-clock"><small>TIME</small><b id="battleTime">00:00</b></div>
+          <button class="icon-btn" id="pauseBtn" aria-label="一時停止">Ⅱ</button>
+        </div>
+        <div class="castle-hud">
+          <div class="castle-health"><div class="castle-label"><span>🐤 味方のお城</span><b id="allyHpText">10000</b></div><div class="hp-track"><i id="allyHpBar"></i></div></div>
+          <div class="castle-health enemy-hud"><div class="castle-label"><span>敵のお城 🏰</span><b id="enemyHpText">10000</b></div><div class="hp-track"><i id="enemyHpBar"></i></div></div>
+        </div>
+        <div class="battlefield-wrap">
+          <canvas id="battleCanvas" width="960" height="440" aria-label="戦闘フィールド"></canvas>
+          <div class="battle-overlay" id="battleMessage"></div>
+          <div class="pause-overlay hidden" id="pauseOverlay"><div class="pause-card"><span>⏸️</span><h2>一時停止中</h2><button class="primary-btn" id="resumeBtn">戦闘再開</button><button class="text-btn" id="pauseToMenu">メニューへ戻る</button></div></div>
+        </div>
+        <div class="battle-bottom">
+          <div class="resource-row"><div class="resource"><span>⚡</span><div><b id="energyText">150</b><small>出撃ポイント</small></div></div><div class="energy-track"><i id="energyBar"></i></div><div class="speed-control"><button id="speedBtn" class="secondary-btn">速度 ×1</button></div></div>
+          <div id="unitCards" class="unit-cards"></div>
+          <div class="item-row"><span>サポートアイテム</span><div id="itemButtons" class="item-buttons"></div></div>
+        </div>
+      </section>
+
+      <section id="resultScreen" class="screen result-screen">
+        <div class="result-illustration" id="resultEmoji">🏆</div>
+        <p class="eyebrow" id="resultEyebrow">STAGE CLEAR</p>
+        <h2 id="resultTitle">勝利！</h2>
+        <p id="resultDescription">見事な作戦でした！</p>
+        <div class="result-score"><small>獲得スコア</small><b id="resultScore">0</b></div>
+        <div class="reward-grid" id="rewardGrid"></div>
+        <div class="result-actions"><button class="primary-btn" id="nextStageBtn">次のステージへ</button><button class="secondary-btn" id="retryBtn">もう一度挑戦</button><button class="text-btn" id="resultMenuBtn">メニューへ戻る</button></div>
+      </section>
+    </main>
+    <div id="modalRoot"></div>
+    <div id="toast" class="toast"></div>
+  </div>
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
